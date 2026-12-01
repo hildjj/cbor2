@@ -17,7 +17,9 @@ const b64 = 'oWR0eXBlZGhlcmU=';
 const b64url = 'oWR0eXBlZGhlcmU';
 
 async function checkMonacoText(
-  page: Page, modelName: string, value: string
+  page: Page,
+  modelName: string,
+  value: string
 ): Promise<void> {
   await expect.poll(async () => page.evaluate(
     // @ts-expect-error _cbor2testing added just for testability.

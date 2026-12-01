@@ -2,7 +2,11 @@ import '../lib/types.js';
 import * as cases from './cases.js';
 import {MT, SYMS, TAG} from '../lib/constants.js';
 import {
-  clearEncoder, encode, encodedNumber, registerEncoder, writeInt,
+  clearEncoder,
+  encode,
+  encodedNumber,
+  registerEncoder,
+  writeInt,
 } from '../lib/encoder.js';
 import {isBigEndian, u8toHex} from '../lib/utils.js';
 import {TypeEncoderMap} from '../lib/typeEncoderMap.js';

@@ -74,10 +74,12 @@ export function box(value: bigint, orig: Uint8Array): BigInt;
 export function box(value: string, orig: Uint8Array): String;
 export function box(value: number, orig: Uint8Array): Number;
 export function box(
-  value: bigint | number, orig: Uint8Array
+  value: bigint | number,
+  orig: Uint8Array
 ): BigInt | Number;
 export function box(
-  value: bigint | number | string, orig: Uint8Array
+  value: bigint | number | string,
+  orig: Uint8Array
 ): BigInt | Number | String;
 
 /**

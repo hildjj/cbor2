@@ -91,21 +91,21 @@
     "@cto.af/wtf8": "1.0.1"
   },
   "devDependencies": {
-    "@cto.af/eslint-config": "7.0.4",
+    "@cto.af/eslint-config": "7.0.6",
     "@cto.af/ncurc": "^0.0.3",
-    "@eslint/markdown": "^8.0.3",
+    "@eslint/markdown": "^9.0.0",
     "@types/node": "^26.6.6",
     "@typescript/native": "npm:typescript@^7.0.2",
     "cbor-edn": "^0.2.2",
-    "eslint": "^10.14.0",
-    "eslint-plugin-jsdoc": "^65.4.5",
+    "eslint": "^10.15.0",
+    "eslint-plugin-jsdoc": "^65.5.4",
     "rimraf": "^6.1.4",
     "superc8": "^12.7.0",
     "typedoc": "^0.28.20",
     "typescript": "npm:@typescript/typescript6@^6.0.2",
-    "typescript-eslint": "^8.72.1"
+    "typescript-eslint": "^8.74.0"
   },
-  "packageManager": "pnpm@12.18.0",
+  "packageManager": "pnpm@12.23.0",
   "engines": {
     "node": ">=22"
   }

@@ -6,8 +6,10 @@ console.log(v, typeof v); // [Number: 2] object
 console.log(v + 3); // Arithmetic still works.  5.
 console.log('Original: ', u8toHex(getEncoded(v))); // Original: fb4000000000000000
 console.log('Re-encoded:', u8toHex(encode(v))); // Round-trip: fb4000000000000000
-console.log('Re-encoded, ignore original:',
-  u8toHex(encode(v, {ignoreOriginalEncoding: true})));
+console.log(
+  'Re-encoded, ignore original:',
+  u8toHex(encode(v, {ignoreOriginalEncoding: true}))
+);
 
 const b = decode('c243000000', {boxed: true});
 console.log(b, typeof b);
