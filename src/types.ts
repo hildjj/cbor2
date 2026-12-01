@@ -145,7 +145,8 @@ dateEpochDays.comment = (tag: ITag): string => {
 };
 Tag.registerDecoder(TAG.DATE_EPOCH_DAYS, dateEpochDays);
 
-registerEncoder(Date,
+registerEncoder(
+  Date,
   (obj: Date, _w: Writer, opts: RequiredEncodeOptions): TaggedValue => {
     switch (opts.dateTag) {
       case TAG.DATE_EPOCH:
@@ -160,7 +161,8 @@ registerEncoder(Date,
       default:
         throw new Error(`Unsupported date tag: ${opts.dateTag}`);
     }
-  });
+  }
+);
 
 function u8toBigInt(
   neg: boolean,
@@ -407,19 +409,25 @@ function writeTyped(
 }
 
 // 65: uint16, big endian, Typed Array
-Tag.registerDecoder(65,
+Tag.registerDecoder(
+  65,
   (tag: ITag): Uint16Array => convertToTyped(tag, Uint16Array, false),
-  'uint16, big endian, Typed Array');
+  'uint16, big endian, Typed Array'
+);
 
 // 66: uint32, big endian, Typed Array
-Tag.registerDecoder(66,
+Tag.registerDecoder(
+  66,
   (tag: ITag): Uint32Array => convertToTyped(tag, Uint32Array, false),
-  'uint32, big endian, Typed Array');
+  'uint32, big endian, Typed Array'
+);
 
 // 67: uint64, big endian, Typed Array
-Tag.registerDecoder(67,
+Tag.registerDecoder(
+  67,
   (tag: ITag): BigUint64Array => convertToTyped(tag, BigUint64Array, false),
-  'uint64, big endian, Typed Array');
+  'uint64, big endian, Typed Array'
+);
 
 // 68: uint8 Typed Array, clamped arithmetic
 Tag.registerDecoder(68, (tag: ITag): Uint8ClampedArray => {
@@ -433,9 +441,11 @@ registerEncoder(Uint8ClampedArray, (u: Uint8ClampedArray) => [
 ]);
 
 // 69: uint16, little endian, Typed Array
-Tag.registerDecoder(69,
+Tag.registerDecoder(
+  69,
   (tag: ITag): Uint16Array => convertToTyped(tag, Uint16Array, true),
-  'uint16, little endian, Typed Array');
+  'uint16, little endian, Typed Array'
+);
 
 registerEncoder(Uint16Array, (
   obj: Uint16Array,
@@ -444,9 +454,11 @@ registerEncoder(Uint16Array, (
 ): undefined => writeTyped(w, 69, 65, obj, opts));
 
 // 70: uint32, little endian, Typed Array
-Tag.registerDecoder(70,
+Tag.registerDecoder(
+  70,
   (tag: ITag): Uint32Array => convertToTyped(tag, Uint32Array, true),
-  'uint32, little endian, Typed Array');
+  'uint32, little endian, Typed Array'
+);
 registerEncoder(Uint32Array, (
   obj: Uint32Array,
   w: Writer,
@@ -454,9 +466,11 @@ registerEncoder(Uint32Array, (
 ): undefined => writeTyped(w, 70, 66, obj, opts));
 
 // 71: uint64, little endian, Typed Array
-Tag.registerDecoder(71,
+Tag.registerDecoder(
+  71,
   (tag: ITag): BigUint64Array => convertToTyped(tag, BigUint64Array, true),
-  'uint64, little endian, Typed Array');
+  'uint64, little endian, Typed Array'
+);
 registerEncoder(BigUint64Array, (
   obj: BigUint64Array,
   w: Writer,
@@ -474,25 +488,33 @@ registerEncoder(Int8Array, (u: Int8Array) => [
 ]);
 
 // 73: sint16, big endian, Typed Array
-Tag.registerDecoder(73,
+Tag.registerDecoder(
+  73,
   (tag: ITag): Int16Array => convertToTyped(tag, Int16Array, false),
-  'sint16, big endian, Typed Array');
+  'sint16, big endian, Typed Array'
+);
 
 // 74: sint32, big endian, Typed Array
-Tag.registerDecoder(74,
+Tag.registerDecoder(
+  74,
   (tag: ITag): Int32Array => convertToTyped(tag, Int32Array, false),
-  'sint32, big endian, Typed Array');
+  'sint32, big endian, Typed Array'
+);
 
 // 75: sint64, big endian, Typed Array
-Tag.registerDecoder(75,
+Tag.registerDecoder(
+  75,
   (tag: ITag): BigInt64Array => convertToTyped(tag, BigInt64Array, false),
-  'sint64, big endian, Typed Array');
+  'sint64, big endian, Typed Array'
+);
 
 // 76: Reserved
 // 77: sint16, little endian, Typed Array
-Tag.registerDecoder(77,
+Tag.registerDecoder(
+  77,
   (tag: ITag): Int16Array => convertToTyped(tag, Int16Array, true),
-  'sint16, little endian, Typed Array');
+  'sint16, little endian, Typed Array'
+);
 registerEncoder(Int16Array, (
   obj: Int16Array,
   w: Writer,
@@ -500,9 +522,11 @@ registerEncoder(Int16Array, (
 ): undefined => writeTyped(w, 77, 73, obj, opts));
 
 // 78: sint32, little endian, Typed Array
-Tag.registerDecoder(78,
+Tag.registerDecoder(
+  78,
   (tag: ITag): Int32Array => convertToTyped(tag, Int32Array, true),
-  'sint32, little endian, Typed Array');
+  'sint32, little endian, Typed Array'
+);
 registerEncoder(Int32Array, (
   obj: Int32Array,
   w: Writer,
@@ -510,9 +534,11 @@ registerEncoder(Int32Array, (
 ): undefined => writeTyped(w, 78, 74, obj, opts));
 
 // 79: sint64, little endian, Typed Array
-Tag.registerDecoder(79,
+Tag.registerDecoder(
+  79,
   (tag: ITag): BigInt64Array => convertToTyped(tag, BigInt64Array, true),
-  'sint64, little endian, Typed Array');
+  'sint64, little endian, Typed Array'
+);
 registerEncoder(BigInt64Array, (
   obj: BigInt64Array,
   w: Writer,
@@ -521,22 +547,28 @@ registerEncoder(BigInt64Array, (
 
 // 80: IEEE 754 binary16, big endian, Typed Array.  Not implemented.
 // 81: IEEE 754 binary32, big endian, Typed Array
-Tag.registerDecoder(81,
+Tag.registerDecoder(
+  81,
   (tag: ITag): Float32Array => convertToTyped(tag, Float32Array, false),
-  'IEEE 754 binary32, big endian, Typed Array');
+  'IEEE 754 binary32, big endian, Typed Array'
+);
 
 // 82: IEEE 754 binary64, big endian, Typed Array
-Tag.registerDecoder(82,
+Tag.registerDecoder(
+  82,
   (tag: ITag): Float64Array => convertToTyped(tag, Float64Array, false),
-  'IEEE 754 binary64, big endian, Typed Array');
+  'IEEE 754 binary64, big endian, Typed Array'
+);
 
 // 83: IEEE 754 binary128, big endian, Typed Array.  Not implemented.
 // 84: IEEE 754 binary16, little endian, Typed Array.  Not implemented.
 
 // 85: IEEE 754 binary32, little endian, Typed Array
-Tag.registerDecoder(85,
+Tag.registerDecoder(
+  85,
   (tag: ITag): Float32Array => convertToTyped(tag, Float32Array, true),
-  'IEEE 754 binary32, little endian, Typed Array');
+  'IEEE 754 binary32, little endian, Typed Array'
+);
 registerEncoder(Float32Array, (
   obj: Float32Array,
   w: Writer,
@@ -544,9 +576,11 @@ registerEncoder(Float32Array, (
 ): undefined => writeTyped(w, 85, 81, obj, opts));
 
 // 86: IEEE 754 binary64, big endian, Typed Array
-Tag.registerDecoder(86,
+Tag.registerDecoder(
+  86,
   (tag: ITag): Float64Array => convertToTyped(tag, Float64Array, true),
-  'IEEE 754 binary64, big endian, Typed Array');
+  'IEEE 754 binary64, big endian, Typed Array'
+);
 registerEncoder(Float64Array, (
   obj: Float64Array,
   w: Writer,
@@ -602,9 +636,11 @@ decodeWTF8.comment = (tag: ITag): string => {
 };
 Tag.registerDecoder(TAG.WTF8, decodeWTF8);
 
-Tag.registerDecoder(TAG.SELF_DESCRIBED,
+Tag.registerDecoder(
+  TAG.SELF_DESCRIBED,
   (tag: ITag): unknown => tag.contents,
-  'Self-Described');
+  'Self-Described'
+);
 
 Tag.registerDecoder(TAG.INVALID_16, () => {
   throw new Error(`Tag always invalid: ${TAG.INVALID_16}`);

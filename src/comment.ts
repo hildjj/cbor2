@@ -1,6 +1,7 @@
 import type {
   CommentOptions,
-  MtAiValue, Parent,
+  MtAiValue,
+  Parent,
   RequiredCommentOptions,
   RequiredDecodeOptions,
 } from './options.js';
@@ -30,6 +31,7 @@ class CommentContainer extends CBORcontainer implements OriginalEncoding {
   ) {
     super(mav, left, parent, opts);
     if (this.parent) {
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-class-instance-assignment
       this.depth = (this.parent as CommentContainer).depth + 1;
     } else {
       this.depth = (opts as RequiredCommentOptions).initialDepth;
