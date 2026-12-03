@@ -10,3 +10,4 @@ overrides:
   glob: ~15.0.0
   minimatch: ~11.0.10
   "micromark-extension-math@3.1.0>katex": ~0.19.1
+  hostlocal@3.0.1>ws: 8.23.1

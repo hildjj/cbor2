@@ -186,6 +186,7 @@ overrides:
   glob: ~15.0.0
   minimatch: ~11.0.10
   micromark-extension-math@3.1.0>katex: ~0.19.1
+  hostlocal@3.0.1>ws: 8.23.1
 
 importers:
 
@@ -4234,8 +4235,8 @@ packages:
     resolution: {integrity: sha512-dYwyZredl67GyLLIHJnRM3h2PcOmN5SkcgC7eM5DPDEOEl6dLFqVrMg3F1Ea32usj4VSVZtd2H4MtKTNOf6nPg==}
     engines: {node: ^22.22.2 || ^24.15.0 || >=26.0.0}
 
-  ws@8.22.2:
-    resolution: {integrity: sha512-/rEZ2ejown2N5gxVTHUu9bVVC7ttu0/Tgzf5hbTOixR3Fs7mbbXgn2DbdbcKgJOmpQMtrIUWivtYuVMnp/W/yA==}
+  ws@8.23.1:
+    resolution: {integrity: sha512-1rzWDSN0NOi3tpwgHsQExjWRoKUGtjCkJ2gZRaaRtzhYLboMytOI9pj9PU7yCgY37auqdd4OyLofZDbkeuZmPA==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -6841,7 +6842,7 @@ snapshots:
       markdown-it: 15.0.3
       mime-types: 3.0.2
       open: 11.0.4
-      ws: 8.22.2
+      ws: 8.23.1
     transitivePeerDependencies:
       - '@peculiar/asn1-schema'
       - asn1js
@@ -8940,7 +8941,7 @@ snapshots:
     dependencies:
       signal-exit: 4.1.0
 
-  ws@8.22.2: {}
+  ws@8.23.1: {}
 
   wsl-utils@1.0.1:
     dependencies:
