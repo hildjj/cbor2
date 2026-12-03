@@ -27,9 +27,26 @@ test('u8toHexFallback', () => {
   assert.equal(s, '00010ab1');
 });
 
-test('base64ToBytesFallback', () => {
-  const u8 = utils.base64ToBytesFallback('AAEKsQ==');
+test('base64ToU8Fallback', () => {
+  const u8 = utils.base64ToU8Fallback('AAEKsQ==');
   assert.deepEqual(u8, new Uint8Array([0x00, 0x01, 0x0a, 0xb1]));
+});
+
+test('u8toBase64', () => {
+  const b64 = utils.u8toBase64(new Uint8Array([0x00, 0x01, 0x0a, 0xb1]));
+  assert.equal(b64, 'AAEKsQ==');
+});
+
+test('u8toBase64Fallback', () => {
+  const b64 = utils.u8toBase64Fallback(
+    new Uint8Array([0x00, 0x01, 0x0a, 0xb1])
+  );
+  assert.equal(b64, 'AAEKsQ==');
+});
+
+test('u8toBase64url', () => {
+  const b64 = utils.u8toBase64url(new Uint8Array([0xff, 0xef, 0xef, 0xfe]));
+  assert.equal(b64, '_-_v_g');
 });
 
 test('u8toUBigInt', () => {

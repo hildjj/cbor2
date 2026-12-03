@@ -1,5 +1,6 @@
 packages:
   - .
+  - cli/
   - examples/
   - web/
 linkWorkspacePackages: true

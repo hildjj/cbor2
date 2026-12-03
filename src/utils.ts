@@ -1,3 +1,6 @@
+declare function atob(encodedString: string): string;
+declare function btoa(u8asString: string): string;
+
 /**
  * These are all internal utility functions for cbor2.  They are only exported
  * so that the web playground can use them.
@@ -194,11 +197,9 @@ export function u8concat(u8s: Range8Array[]): Range8Array {
  * @param base64 Base64-encoded string.
  * @returns String decoded into bytes.
  */
-export function base64ToBytesNative(base64: string): Uint8Array {
+export function base64ToU8Native(base64: string): Uint8Array {
   return Uint8Array.fromBase64(base64);
 }
-
-declare function atob(encodedString: string): string;
 
 /**
  * Convert from Base64 to bytes in an unexciting way.
@@ -208,7 +209,7 @@ declare function atob(encodedString: string): string;
  * @param base64 Base64-encoded string.
  * @returns String decoded into bytes.
  */
-export function base64ToBytesFallback(base64: string): Uint8Array {
+export function base64ToU8Fallback(base64: string): Uint8Array {
   const binString = atob(base64);
   return Uint8Array.from(
     binString,
@@ -222,9 +223,64 @@ export function base64ToBytesFallback(base64: string): Uint8Array {
  * @param base64 Base64-encoded string.
  * @returns String decoded into bytes.
  */
-export const base64ToBytes = (typeof Uint8Array.fromBase64 === 'function') ?
-  /* c8 ignore next */ base64ToBytesNative :
-  /* c8 ignore next */ base64ToBytesFallback;
+export const base64ToU8 = (typeof Uint8Array.fromBase64 === 'function') ?
+  /* c8 ignore next */ base64ToU8Native :
+  /* c8 ignore next */ base64ToU8Fallback;
+
+export const base64UrlToBytes = base64ToU8;
+
+/**
+ * Convert bytes to base64, using the modern approach.
+ *
+ * @param u8 Array of bytes.
+ * @returns Base64.
+ */
+export function u8toBase64Native(u8: Uint8Array): string {
+  return u8.toBase64();
+}
+
+/**
+ * Convert bytes to base64 using a slower fallback.
+ *
+ * @param u8 Array of bytes.
+ * @returns Base64.
+ */
+export function u8toBase64Fallback(u8: Uint8Array): string {
+  return btoa(String.fromCharCode(...u8));
+}
+
+/**
+ * Convert bytes to base64, using the best available approach.
+ *
+ * @param u8 Array of bytes.
+ * @returns Base64.
+ */
+export const u8toBase64 = (typeof Uint8Array.prototype.toBase64 === 'function') ?
+  /* c8 ignore next */ u8toBase64Native :
+  /* c8 ignore next */ u8toBase64Fallback;
+
+const notUrlToUrl: {
+  [key: string]: string;
+} = {
+  '+': '-',
+  '/': '_',
+};
+
+/**
+ * Convert bytes to base64URL.
+ *
+ * @param u8 Bytes to convert.
+ * @returns Base64url.
+ */
+export function u8toBase64url(u8: Uint8Array): string {
+  const bu = u8toBase64(u8)
+    .replace(/[+/]/g, m => notUrlToUrl[m]);
+  let i = bu.length - 1;
+  while ((i >= 0) && (bu[i] === '=')) {
+    i--;
+  }
+  return bu.slice(0, i + 1);
+}
 
 const urlToNotUrl: {
   [key: string]: string;
@@ -239,9 +295,9 @@ const urlToNotUrl: {
  * @param base64url Base64url-encoded string.
  * @returns Bytes.
  */
-export function base64UrlToBytes(base64url: string): Uint8Array {
+export function base64UrlToU8(base64url: string): Uint8Array {
   const s = base64url.replace(/[_-]/g, (m: string) => urlToNotUrl[m]);
-  return base64ToBytes(s.padEnd(Math.ceil(s.length / 4) * 4, '='));
+  return base64ToU8(s.padEnd(Math.ceil(s.length / 4) * 4, '='));
 }
 
 /**

@@ -19,8 +19,8 @@ import type {
 import {MT, TAG} from './constants.js';
 import {type ValueOf, box, getEncoded} from './box.js';
 import {
-  base64ToBytes,
-  base64UrlToBytes,
+  base64ToU8,
+  base64UrlToU8,
   isBigEndian,
   u8toHex,
   u8toUBigInt,
@@ -293,12 +293,12 @@ registerEncoder(URL, (obj: URL) => [TAG.URI, obj.toString()]);
 
 Tag.registerDecoder(TAG.BASE64URL, (tag: ITag): Uint8Array => {
   assertString(tag.contents);
-  return base64UrlToBytes(tag.contents);
+  return base64UrlToU8(tag.contents);
 }, 'Base64url-encoded');
 
 Tag.registerDecoder(TAG.BASE64, (tag: ITag): Uint8Array => {
   assertString(tag.contents);
-  return base64ToBytes(tag.contents);
+  return base64ToU8(tag.contents);
 }, 'Base64-encoded');
 
 // Old/deprecated regexp tag

@@ -1,7 +1,7 @@
 /* eslint-disable no-console */
 
 import '../lib/types.js';
-import {base64ToBytes, hexToU8, u8toHex} from '../lib/utils.js';
+import {base64ToU8, hexToU8, u8toHex} from '../lib/utils.js';
 import {decode, diagnose, encode} from '../lib/index.js';
 import assert from 'node:assert/strict';
 import {fileURLToPath} from 'node:url';
@@ -69,7 +69,7 @@ const failRoundtrip = new Set([
 function applesauce(v, opts) {
   const res = {};
   res.buffer = hexToU8(v.hex);
-  assert.deepEqual(base64ToBytes(v.cbor), res.buffer, 'mismatch');
+  assert.deepEqual(base64ToU8(v.cbor), res.buffer, 'mismatch');
 
   try {
     res.decoded = decode(res.buffer, opts);

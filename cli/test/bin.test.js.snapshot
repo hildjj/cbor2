@@ -1,0 +1,47 @@
+exports[`cli > comment 1`] = `
+"0xa26764656661756c74a1636261726362617a63666f6f0c\\na2     -- Map (Length: 2 pairs)\\n  67   --   [key 0] UTF8 (Length: 7): \\"default\\"\\n    64656661756c74\\n  a1   --   [val 0] Map (Length: 1 pair)\\n    63 --     [key 0] UTF8 (Length: 3): \\"bar\\"\\n      626172\\n    63 --     [val 0] UTF8 (Length: 3): \\"baz\\"\\n      62617a\\n  63   --   [key 1] UTF8 (Length: 3): \\"foo\\"\\n    666f6f\\n  0c   --   [val 1] Unsigned: 12\\n"
+`;
+
+exports[`cli > comment 2`] = `
+"0xa26764656661756c74a1636261726362617a63666f6f0c\\na2     -- Map (Length: 2 pairs)\\n  67   --   [key 0] UTF8 (Length: 7): \\"default\\"\\n    64656661756c74\\n  a1   --   [val 0] Map (Length: 1 pair)\\n    63 --     [key 0] UTF8 (Length: 3): \\"bar\\"\\n      626172\\n    63 --     [val 0] UTF8 (Length: 3): \\"baz\\"\\n      62617a\\n  63   --   [key 1] UTF8 (Length: 3): \\"foo\\"\\n    666f6f\\n  0c   --   [val 1] Unsigned: 12\\n"
+`;
+
+exports[`cli > decode files 1`] = `
+"{ default: { bar: 'baz' }, foo: 12 }\\n"
+`;
+
+exports[`cli > decode files 2`] = `
+"# TEST_DIR/fixtures/test.cbor\\n{ default: { bar: 'baz' }, foo: 12 }\\n\\n# TEST_DIR/fixtures/foo.cbor\\n[ 1 ]\\n"
+`;
+
+exports[`cli > decode files 3`] = `
+"{\\"default\\":{\\"bar\\":\\"baz\\"},\\"foo\\":12}\\n"
+`;
+
+exports[`cli > decode stdin 1`] = `
+"{ default: { bar: 'baz' }, foo: 12 }\\n"
+`;
+
+exports[`cli > diagnose 1`] = `
+"{\\"default\\": {\\"bar\\": \\"baz\\"}, \\"foo\\": 12}\\n"
+`;
+
+exports[`cli > diagnose 2`] = `
+"{\\"default\\": {\\"bar\\": \\"baz\\"}, \\"foo\\": 12}\\n"
+`;
+
+exports[`cli > encode 1`] = `
+"a26764656661756c74a1636261726362617a63666f6f0c\\n"
+`;
+
+exports[`cli > encode 2`] = `
+"omRzb21lgvb7P/MzMzMzMzNlb3RoZXIB\\n"
+`;
+
+exports[`cli > help 1`] = `
+"Usage: cbor [options] [command]\\n\\nOptions:\\n  -h, --help                    display help for command\\n  -o, --output <file>           Output file\\n  -v, --verbose                 Verbose output\\n  -V, --version                 output the version number\\n\\nCommands:\\n  comment [options] [file...]   Output the commented version of the CBOR input.\\n  decode [options] [file...]    Decode the inputs as CBOR.\\n  diagnose [options] [file...]  Output the diagnositc version of the CBOR input.\\n  encode [options] [file...]    Encode to CBOR\\n  help [command]                display help for command\\n"
+`;
+
+exports[`cli > help 2`] = `
+""
+`;

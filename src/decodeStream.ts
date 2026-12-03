@@ -4,7 +4,7 @@ import {
   NUMBYTES,
   SYMS,
 } from './constants.js';
-import {base64ToBytes, hexToU8, subarrayRanges} from './utils.js';
+import {base64ToU8, hexToU8, subarrayRanges} from './utils.js';
 import {Simple} from './simple.js';
 import {parseHalf} from './float.js';
 
@@ -41,7 +41,7 @@ export class DecodeStream implements Sliceable {
           this.#src = hexToU8(src);
           break;
         case 'base64':
-          this.#src = base64ToBytes(src);
+          this.#src = base64ToU8(src);
           break;
         default:
           throw new TypeError(`Encoding not implemented: "${this.#opts.encoding}"`);

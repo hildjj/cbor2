@@ -19,10 +19,15 @@ import {
   encode,
   encodedNumber,
 } from 'cbor2';
-import {base64ToBytes, base64UrlToBytes, hexToU8, u8toHex} from 'cbor2/utils';
 import {
-  bytesToBase64,
-  bytesToBase64url,
+  base64ToU8,
+  base64UrlToU8,
+  hexToU8,
+  u8toBase64,
+  u8toBase64url,
+  u8toHex,
+} from 'cbor2/utils';
+import {
   compressString,
   decompressString,
 } from './encode.js';
@@ -179,9 +184,9 @@ function input() {
       return hexToU8(hex);
     }
     case 'base64':
-      return base64ToBytes(txt);
+      return base64ToU8(txt);
     case 'base64url':
-      return base64UrlToBytes(txt);
+      return base64UrlToU8(txt);
     case 'js': {
       if (txt.trim().length > 0) {
         // eslint-disable-next-line no-new-func
@@ -216,11 +221,11 @@ function output(buf, _typ) {
         break;
       case 'base64':
         copy.disabled = false;
-        outModel.setValue(bytesToBase64(buf));
+        outModel.setValue(u8toBase64(buf));
         break;
       case 'base64url':
         copy.disabled = false;
-        outModel.setValue(bytesToBase64url(buf));
+        outModel.setValue(u8toBase64url(buf));
         break;
       case 'commented':
         copy.disabled = false;

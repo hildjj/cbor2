@@ -16,6 +16,7 @@ export default [
       'web/test-results/**',
       'test-vectors/**',
       '.pnpm-store/**',
+      'cli/dist/**',
     ],
   },
   ...base,
@@ -61,6 +62,12 @@ export default [
     rules: {
       'n/file-extension-in-import': 'off',
       'n/no-missing-import': 'off',
+      'no-console': 'off',
+    },
+  },
+  {
+    files: ['cli/bin/**'],
+    rules: {
       'no-console': 'off',
     },
   },

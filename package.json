@@ -31,7 +31,7 @@
     "lint": "eslint .",
     "start": "cd web && npm start",
     "pretest": "npm run build:sourcemap",
-    "test": "npm run test:noBuild",
+    "test": "npm run test:noBuild && (cd cli && npm run test)",
     "posttest": "npm run build",
     "test:noBuild": "c8 node --enable-source-maps --test test/*.test.js",
     "test:web": "cd web && npm test",

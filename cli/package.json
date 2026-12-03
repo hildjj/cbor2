@@ -1,0 +1,52 @@
+{
+  "name": "cbor2-cli",
+  "version": "2.4.2",
+  "decription": "A command-line for CBOR operations, based on cbor2.",
+  "type": "module",
+  "keywords": [
+    "cbor",
+    "cli",
+    "command line",
+    "diagnostic"
+  ],
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "cbor": "dist/bin/cbor.js"
+  },
+  "author": "Joe Hildebrand <joe-github@cursive.net>",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hildjj/cli.git"
+  },
+  "homepage": "https://github.com/hildjj/cli#readme",
+  "bugs": {
+    "url": "https://github.com/hildjj/cli/issues"
+  },
+  "scripts": {
+    "clean": "rimraf docs coverage dist bin/version.ts",
+    "pretest": "npm run sourcemap",
+    "test": "c8 node --enable-source-maps --test test/*.test.js",
+    "snaps": "c8 node --enable-source-maps --test --test-update-snapshots test/*.test.js",
+    "posttest": "tsc",
+    "prebuild": "package-extract -s -o bin/version.ts",
+    "build": "tsc",
+    "postbuild": "chmod a+x dist/bin/cbor.js",
+    "sourcemap": "npm run prebuild && tsc --inlineSourceMap && npm run postbuild",
+    "precli": "npm run sourcemap",
+    "cli": "node --enable-source-maps dist/bin/cbor.js"
+  },
+  "dependencies": {
+    "cbor2": "^2.4.2",
+    "commander": "^15.1.0"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "package-extract": "^4.0.3"
+  }
+}

@@ -235,6 +235,22 @@ importers:
         specifier: ^8.74.0
         version: 8.74.0(@typescript/typescript6@6.0.2)(eslint@10.16.0(supports-color@8.1.1))(supports-color@8.1.1)(typescript@7.0.2)
 
+  cli:
+    dependencies:
+      cbor2:
+        specifier: link:..
+        version: link:..
+      commander:
+        specifier: ^15.1.0
+        version: 15.1.0
+    devDependencies:
+      '@types/node':
+        specifier: ^26.6.11
+        version: 26.6.11
+      package-extract:
+        specifier: ^4.0.3
+        version: 4.0.3
+
   examples:
     dependencies:
       cbor2:
@@ -3404,6 +3420,11 @@ packages:
   p-locate@6.0.0:
     resolution: {integrity: sha512-wPrq66Llhl7/4AGC6I+cqxT07LhXvWL08LNXz1fENOw0Ap4sRZZ/gZpTTJ5jpurzzzfS2W/Ge9BY3LgLjCShcw==}
     engines: {node: ^12.20.0 || ^14.13.1 || >=16.0.0}
+
+  package-extract@4.0.3:
+    resolution: {integrity: sha512-I8ysjJjnc6Y7hnP5aXjSX8n26SSwL7KN19tKxDc6MzOH1GBu/bCEYvvBEDLqbp/wsO8YPkeCBfSS2AS5nstK2g==}
+    engines: {node: '>=22'}
+    hasBin: true
 
   package-json-from-dist@1.0.1:
     resolution: {integrity: sha512-UEZIS3/by4OC8vL3P2dTXRETpebLI2NiI5vIrjaD/5UtrkFX/tNbwjTSRAGC/+7CAo2pIcBaRgWmcBBHcsaCIw==}
@@ -7666,6 +7687,11 @@ snapshots:
   p-locate@6.0.0:
     dependencies:
       p-limit: 4.0.0
+
+  package-extract@4.0.3:
+    dependencies:
+      commander: 15.1.0
+      semver: 7.8.6
 
   package-json-from-dist@1.0.1: {}
 
