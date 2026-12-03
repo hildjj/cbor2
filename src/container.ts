@@ -427,7 +427,8 @@ export class CBORcontainer {
         break;
       }
       case MT.BYTE_STRING: {
-        return u8concat(this.children as Uint8Array[]);
+        ret = u8concat(this.children as Uint8Array[]);
+        break;
       }
       case MT.UTF8_STRING: {
         const str = (this.children as string[]).join('');
