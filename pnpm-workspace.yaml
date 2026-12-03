@@ -3,8 +3,6 @@ packages:
   - examples/
   - web/
 linkWorkspacePackages: true
-minimumReleaseAgeExclude:
-  - minimatch@11.0.10
 overrides:
   cbor2: link:.
   glob: ~15.0.0
