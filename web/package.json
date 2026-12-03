@@ -16,7 +16,7 @@
     "cbor-edn": "^0.2.2",
     "cbor2": "file:..",
     "css-loader": "^7.1.5",
-    "hostlocal": "^3.0.1",
+    "hostlocal": "^3.0.3",
     "html-webpack-plugin": "^5.6.8",
     "node-inspect-extracted": "^3.3.6",
     "style-loader": "^4.0.0",
