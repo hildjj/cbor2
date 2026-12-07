@@ -1,12 +1,13 @@
 import '../lib/types.js';
 import * as cases from './cases.js';
+import {hexToU8, u8toHex} from '../lib/utils.js';
 import {CBORcontainer} from '../lib/container.js';
 import {NAN} from '../lib/float.js';
 import {TAG} from '../lib/constants.js';
 import {Tag} from '../lib/tag.js';
 import assert from 'node:assert/strict';
 import {decode} from '../lib/decoder.js';
-import {hexToU8} from '../lib/utils.js';
+import {encode} from '../lib/encoder.js';
 import test from 'node:test';
 import {unbox} from '../lib/box.js';
 
@@ -225,6 +226,23 @@ test('unbox decoded', () => {
   assert.equal(unbox(1), 1);
   assert.deepEqual(unbox(new Tag(1, Object(0))), new Tag(1, 0));
   assert.deepEqual(unbox({a: 1}), {a: 1});
+});
+
+test('boxed streaming byte strings keep their encoding', () => {
+  for (const hex of [
+    '5f4101420203ff',
+    '5fff',
+    '7f6161626263ff',
+    '5803010203',
+  ]) {
+    const d = decode(hexToU8(hex), {boxed: true});
+    assert.equal(u8toHex(encode(d)), hex);
+  }
+  const [inner] = decode(hexToU8('815f4101420203ff'), {boxed: true});
+  assert.equal(u8toHex(encode(inner)), '5f4101420203ff');
+  const d = decode(hexToU8('5f4101420203ff'), {saveOriginal: true});
+  assert.equal(u8toHex(encode(d)), '5f4101420203ff');
+  assert.equal(u8toHex(encode(decode(hexToU8('5f4101420203ff')))), '43010203');
 });
 
 test('rejectSubnormals', () => {
