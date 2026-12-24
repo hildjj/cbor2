@@ -376,6 +376,8 @@ test('decodeSequence', () => {
 
   for (const bytes of [
     '8201',
+    'f900',
+    'f9',
     'a2010203',
     'c0',
     '6a616263',
