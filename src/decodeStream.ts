@@ -167,10 +167,10 @@ export class DecodeStream implements Sliceable {
         }
         break;
       case NUMBYTES.TWO:
-        len = 2;
         if (mt === MT.SIMPLE_FLOAT) {
-          val = parseHalf(this.#src, this.#offset);
+          val = parseHalf(this.#read(2));
         } else {
+          len = 2;
           val = this.#view.getUint16(this.#offset, false);
           if (this.#opts.requirePreferred && (val <= 0xff)) {
             throw new Error(`Unexpectedly long integer encoding (2) for ${val}`);
